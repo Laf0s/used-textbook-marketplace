@@ -125,3 +125,4 @@ erDiagram
 - *A student cannot buy their own listing* (BR-2): enforced by a `CHECK (buyer_id IS NULL OR buyer_id != seller_id)` constraint in the database schema and checked in the application code before requesting payment.
 - *A listing can be purchased only while its status is Available* (BR-1): enforced in the application code (state machine transition check) inside the purchase transaction.
 - *A textbook is used in at least one course* (`1..*`): foreign keys cannot require "at least one" child row; enforced in the application code that creates a textbook and its `textbook_courses` links in the same transaction.
+- *A listing price and payment amount must be positive*: keys cannot enforce numeric ranges; enforced by `CHECK (price > 0)` and `CHECK (amount > 0)` constraints in the database schema.
