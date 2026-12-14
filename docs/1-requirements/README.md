@@ -2,39 +2,40 @@
 
 ## Use case diagram
 
-![Use case diagram](use-case-diagram.svg)
+![Use case diagram of Used Textbook Marketplace](use-case-diagram.svg)
 
 Source: [use-case-diagram.puml](use-case-diagram.puml)
 
 | Actor | Kind | What they want from the system |
 |---|---|---|
-| **Role One** | primary, a person | _TODO_ |
-| **Role Two** | primary, a person | _TODO_ |
-| **External System** | supporting, an external system | _TODO: what the system uses it for_ |
+| **Buyer** | primary, a person | find a used textbook, pay to reserve it, and confirm handover (or cancel before handover) |
+| **Seller** | primary, a person | publish listings for used textbooks and cancel listings that are no longer for sale |
+| **Payment Provider** | supporting, an external system | the system uses it to charge payments and process refunds |
 
-## Use case specification: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the same name as in the diagram. -->
+## Use case specification: UC2 Buy Textbook
 
 | Field | Content |
 |---|---|
-| **Primary actor** | _TODO: the actor who starts the use case_ |
+| **Primary actor** | Buyer |
 | **Level** | user goal |
-| **Precondition** | _TODO: what is already true before the use case starts (for example: the customer is signed in)_ |
-| **Success guarantee** | _TODO: what is true in the system after success — something you could check in the database_ |
+| **Precondition** | The buyer is signed in. |
+| **Success guarantee** | A payment is recorded for the listing, the listing status is set to *Reserved* for this buyer, and the listing is no longer available to other buyers. |
 
 **Main success scenario**
 
-1. _TODO: Role One does …_
-2. _TODO: System does …_
-3. _TODO_
-4. _TODO_
-5. _TODO_
+1. Buyer selects a listing from the list of available listings.
+2. System shows the textbook's title, course, condition, price, and seller.
+3. Buyer confirms the purchase and provides payment details.
+4. System checks that the listing is still *Available* and that the buyer is not the seller of the listing.
+5. System requests payment of the listing price from the Payment Provider.
+6. System records the payment and changes the listing status to *Reserved* for this buyer.
+7. System shows the buyer the confirmed reservation and payment receipt.
 
 **Extensions**
 
-- **2a.** _TODO: the condition_:
-  _TODO: what the system does. The use case continues at step … / The use case ends._
-- **4a.** _TODO_
-
-**Words used above.** _TODO (optional): every word that a reader could understand in two ways, with one meaning._
+- **4a.** The listing is no longer *Available* (another buyer bought it or the seller cancelled it):
+  System refuses the purchase and informs the buyer that the listing is no longer available. The use case continues at step 1.
+- **4b.** The buyer is the seller of this listing:
+  System refuses the purchase because a seller cannot buy their own listing. The use case ends.
+- **5a.** The Payment Provider declines the payment or does not respond:
+  System does not record a payment, keeps the listing *Available*, and informs the buyer that the payment failed. The use case ends.
