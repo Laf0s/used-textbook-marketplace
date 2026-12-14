@@ -1,21 +1,20 @@
-# Name of Your System
+# Used Textbook Marketplace
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+Used Textbook Marketplace is a small web system for university students to buy and sell used textbooks on campus. Sellers publish listings for textbooks they no longer need, specifying the course, condition, and price; buyers browse available listings, pay through a payment provider to reserve a book, and confirm handover when they receive it. Today this happens in chaotic student group chats and on campus bulletin boards: books are often promised to two buyers at once, listings stay up long after the book is sold, and students have no reliable way to track payments or cancellations.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Yatsyshyn Andrii, IPZ-33 |
+| **Roles** | Buyer, Seller |
+| **Main use case** | UC2 Buy Textbook |
+| **Entity with a life cycle** | Listing: Available → Reserved → Sold, Cancelled, or Expired |
+| **External system** | Payment Provider (simulated in Lab 5: the code stores payment records in a table instead of calling a real bank) |
 
 ## Labs
 
 | Lab | What is in it | Page |
 |---|---|---|
-| 1 — Requirements | use case diagram; the specification of one use case | [docs/1-requirements](docs/1-requirements/README.md) |
+| 1 — Requirements | use case diagram; specification of UC2 | [docs/1-requirements](docs/1-requirements/README.md) |
 | 2 — Structure and data | class diagram; ERD; how one maps to the other | [docs/2-structure](docs/2-structure/README.md) |
 | 3 — Behavior | one sequence diagram; one state machine with its state-event table | [docs/3-behavior](docs/3-behavior/README.md) |
 | 4 — Architecture | C4 model: system context and container views; one decision record | [docs/4-architecture](docs/4-architecture/README.md) |
@@ -25,12 +24,9 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 
 ## Business rules
 
-The rules of your subject area that the system must keep, whoever uses it. Write two in Lab 1; add a row whenever
-you find another one (a guard or a time event of your state machine in Lab 3 is a business rule too).
-
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
+| BR-1 | A listing can be purchased only while its status is *Available*. |
+| BR-2 | A user cannot buy their own listing (the buyer and the seller must be different people). |
+| BR-3 | A listing that remains *Available* for 30 days without being bought expires automatically. |
+| BR-4 | A buyer can cancel a purchase and receive a refund only while the listing is *Reserved* (before handover is confirmed). |
