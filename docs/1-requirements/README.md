@@ -39,3 +39,5 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
   System refuses the purchase because a seller cannot buy their own listing. The use case ends.
 - **5a.** The Payment Provider declines the payment or does not respond:
   System does not record a payment, keeps the listing *Available*, and informs the buyer that the payment failed. The use case ends.
+
+**Terms used above.** *Available listing* — a listing with the status *Available* that has not been reserved, sold, cancelled, or expired. *Reserved listing* — a paid listing held for one buyer until the textbook is handed over in person.

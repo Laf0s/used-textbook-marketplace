@@ -4,13 +4,11 @@ One short entry per lab — a few honest lines are enough.
 If you did not use AI in a lab, write one line instead: "Lab 2 — AI not used."
 Never give an AI tool passwords, keys or other people's personal data.
 
-## Lab 1 — TODO: date
+## Lab 1 — 2026-12-14
 
 | | |
 |---|---|
-| **Tool** | _TODO: e.g. Claude, ChatGPT, Gemini, Copilot_ |
-| **What I asked** | _TODO: which files you gave it, and the prompt or a summary of it. Your own version was committed first._ |
-| **What I accepted** | _TODO: which findings, and how you checked them — e.g. against the checklist of the lab, or by rendering the diagram again_ |
-| **What I rejected, and why** | _TODO: at least one thing — an answer of an AI is a suggestion, not a fact_ |
-
-<!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
+| **Tool** | Gemini |
+| **What I asked** | Gave my committed `docs/1-requirements/use-case-diagram.puml` and `docs/1-requirements/README.md` with the Lab 1 Step 6 review prompt to check verb+noun naming, actor placement, scenario steps, extensions, and name consistency. |
+| **What I accepted** | Added a short **Terms used above** note defining *Available listing* and *Reserved listing* so both terms keep one unambiguous meaning in later labs. Checked the result against the Lab 1 checklist. |
+| **What I rejected, and why** | Rejected the suggestion to add an `Admin` actor with `Manage Users` and a separate `Log in` use case: `Log in` is a precondition rather than a user goal, and an admin role is outside the scope of this small campus marketplace. |
