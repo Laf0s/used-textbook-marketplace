@@ -1,22 +1,32 @@
 @startuml use-case-diagram
-left to right direction
+' Used Textbook Marketplace — use case diagram (Lab 1)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
 skinparam packageStyle rectangle
+skinparam usecaseBackgroundColor #fefce8
+skinparam actorBackgroundColor #ffffff
+left to right direction
 
-actor "Role One" as R1
-actor "Role Two" as R2
+actor Buyer
+actor Seller
 
-rectangle "Name of Your System" {
-  usecase "Do Something" as UC1
-  usecase "Do Something Else" as UC2
-  usecase "Do a Third Thing" as UC3
-  usecase "Do a Fourth Thing" as UC4
+rectangle "Used Textbook Marketplace" {
+  usecase "Browse Listings" as UC1
+  usecase "Buy Textbook" as UC2
+  usecase "Confirm Handover" as UC3
+  usecase "Cancel Purchase" as UC4
+  usecase "Publish Listing" as UC5
+  usecase "Cancel Listing" as UC6
 }
 
-actor "External\nSystem" as Ext <<system>>
+actor "Payment\nProvider" as Payment <<system>>
 
-R1 -- UC1
-R1 -- UC2
-R2 -- UC3
-R2 -- UC4
-UC2 -- Ext
+Buyer -- UC1
+Buyer -- UC2
+Buyer -- UC3
+Buyer -- UC4
+Seller -- UC5
+Seller -- UC6
+UC2 -- Payment
+UC4 -- Payment
 @enduml
