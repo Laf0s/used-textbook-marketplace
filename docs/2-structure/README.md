@@ -5,31 +5,56 @@
 ```mermaid
 classDiagram
     direction LR
-    class FirstClass {
-        attributeOne
-        attributeTwo
+    class Student {
+        name
+        email
     }
-    class SecondClass {
-        attributeOne
-        status : SecondClassStatus
+    class Textbook {
+        title
+        author
+        isbn
     }
-    class SecondClassStatus {
+    class Course {
+        code
+        name
+    }
+    class Listing {
+        condition
+        price
+        createdAt
+        status : ListingStatus
+    }
+    class Payment {
+        amount
+        paidAt
+        refunded
+    }
+    class ListingStatus {
         <<enumeration>>
-        StateOne
-        StateTwo
-        StateThree
-        StateFour
+        Available
+        Reserved
+        Sold
+        Cancelled
+        Expired
     }
-    FirstClass "1" -- "0..*" SecondClass : verb
-    SecondClass ..> SecondClassStatus
+    Student "1" -- "0..*" Listing : publishes
+    Student "0..1" -- "0..*" Listing : buys
+    Listing "0..*" -- "1" Textbook : is for
+    Textbook "0..*" -- "1..*" Course : is used in
+    Listing "1" -- "0..1" Payment : is paid by
+    Listing ..> ListingStatus
 ```
 
 How to read it:
 
-- _TODO: one sentence for every association, in both directions. For example: "A Supervisor offers any number of
-  Topics; a topic has exactly one supervisor."_
+- A **Student** publishes any number of **Listings** (as a seller); a listing is published by exactly one student.
+- A **Student** buys any number of **Listings** (as a buyer); a listing is bought by at most one student (none while it is *Available*).
+- A **Listing** is for exactly one **Textbook**; the same textbook can be offered in any number of listings by different students.
+- A **Textbook** is used in one or more **Courses**; a course can use any number of textbooks — many-to-many.
+- A **Listing** is paid by at most one **Payment** (none until a buyer purchases it); a payment is for exactly one listing.
+- There is **no composition** in this model, on purpose. A listing connects a seller, a buyer, and a textbook rather than being a part of them, and a payment must remain in the history even if a listing is cancelled.
 
-A rule that the diagram cannot show: _TODO (if you have one)_
+A rule that the diagram cannot show: **a student cannot buy their own listing** (the student on the `buys` association must be different from the student on the `publishes` association, BR-2), and **a listing can be bought only while its status is *Available*** (BR-1).
 
 ## ERD
 
