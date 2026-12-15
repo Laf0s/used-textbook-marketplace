@@ -1,0 +1,4 @@
+# Files that the programs create while they run. They do not belong in the repository.
+marketplace.db
+__pycache__/
+*.pyc
