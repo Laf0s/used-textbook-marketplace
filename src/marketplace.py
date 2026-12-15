@@ -69,15 +69,20 @@ class MarketplaceService:
     def list_available(self):
         """UC1 Browse Listings: return all listings with status Available."""
         rows = self.conn.execute(
-            "SELECT l.id, l.seller_id AS sellerId, t.title AS textbookTitle,"
+            "SELECT l.id, l.seller_id AS sellerId, l.textbook_id AS textbookId, t.title AS textbookTitle,"
             " s.name AS sellerName, l.condition, l.price, l.status"
             " FROM listings l JOIN textbooks t ON t.id = l.textbook_id"
             " JOIN students s ON s.id = l.seller_id WHERE l.status = 'Available' ORDER BY l.id"
         ).fetchall()
-        return [dict(r) for r in rows]
+        items = []
+        for r in rows:
+            item = dict(r)
+            item["courses"] = self._courses_for_textbook(item.pop("textbookId"))
+            items.append(item)
+        return items
 
     def get_listing(self, listing_id):
-        """Return one listing and its payment receipt if paid."""
+        """Return one listing, its courses, and its payment receipt if paid."""
         row = self.conn.execute(
             "SELECT l.id, l.seller_id AS sellerId, l.buyer_id AS buyerId, l.textbook_id AS textbookId,"
             " t.title AS textbookTitle, s.name AS sellerName, l.condition, l.price,"
@@ -89,6 +94,7 @@ class MarketplaceService:
         if row is None:
             raise ResourceNotFoundError(f"Listing {listing_id} not found.")
         payload = dict(row)
+        payload["courses"] = self._courses_for_textbook(payload["textbookId"])
         pay = self.conn.execute(
             "SELECT id, amount, paid_at AS paidAt, refunded FROM payments WHERE listing_id = ?",
             (listing_id,),
@@ -99,6 +105,14 @@ class MarketplaceService:
                 "paidAt": pay["paidAt"], "refunded": bool(pay["refunded"]),
             }
         return payload
+
+    def _courses_for_textbook(self, textbook_id):
+        rows = self.conn.execute(
+            "SELECT c.code FROM courses c JOIN textbook_courses tc ON tc.course_id = c.id"
+            " WHERE tc.textbook_id = ? ORDER BY c.code",
+            (textbook_id,),
+        ).fetchall()
+        return [r["code"] for r in rows]
 
     def buy_textbook(self, listing_id, buyer_id, payment_details, now=None):
         """UC2 Buy Textbook: validate rules, charge synchronously (ADR-001), and reserve listing."""

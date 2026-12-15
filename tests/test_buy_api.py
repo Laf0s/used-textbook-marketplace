@@ -62,11 +62,13 @@ class MarketplaceApiTest(unittest.TestCase):
         code, items = self.send("GET", "/listings")
         self.assertEqual(code, 200)
         self.assertEqual(len(items), 3)
+        self.assertEqual(items[0]["courses"], ["CS-201"])
 
         code, bought = self.send("POST", "/listings/1/buy", {"buyerId": 2, "paymentDetails": "card-4242"})
         self.assertEqual(code, 201)
         self.assertEqual(bought["status"], "Reserved")
         self.assertEqual(bought["buyerId"], 2)
+        self.assertEqual(bought["courses"], ["CS-201"])
         self.assertEqual(bought["payment"]["amount"], 35.0)
 
         self.assertEqual(self.fetch_rows("SELECT status, buyer_id FROM listings WHERE id = 1"), [("Reserved", 2)])
