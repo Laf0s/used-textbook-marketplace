@@ -21,3 +21,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Gave my committed `docs/1-requirements/README.md` and `docs/2-structure/README.md` with the Lab 2 Step 6 review prompt to check domain classes, attributes, multiplicities, crow's-foot alignment in the ERD, and missing nouns from UC2. |
 | **What I accepted** | Added the rule that listing prices and payment amounts must be positive (`CHECK (price > 0)` and `CHECK (amount > 0)`) to the list of rules that keys cannot enforce. Verified every multiplicity, crow's-foot end, and table name against the Lab 2 checklist. |
 | **What I rejected, and why** | Rejected the suggestion to add `User` as a superclass with `Buyer` and `Seller` subclasses and to add a `Notification` class: one `Student` class with `publishes` and `buys` associations already models both roles cleanly without empty inheritance, and no use case asks for stored notifications. |
+
+## Lab 3 — 2026-12-15
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Gave my committed `docs/1-requirements/README.md`, `docs/2-structure/README.md`, and `docs/3-behavior/README.md` with the Lab 3 Step 9 review prompt to check sequence diagram alignment with UC2, synchronous replies, state machine reachability, and the state-event table. |
+| **What I accepted** | None — all sequence messages, replies, `alt` branches, guards, and state-event table cells already matched Labs 1–2 and passed the Lab 3 checklist. |
+| **What I rejected, and why** | Rejected two suggestions: (1) adding a `PaymentFailed` state to `Listing` — extension 5a of UC2 keeps the listing `Available` if payment fails, so an extra state would disagree with `ListingStatus` in Lab 2 and prevent other buyers from purchasing it; (2) having `Buyer` call `Payment Provider` directly in the sequence diagram — `API` must call `Payment Provider` server-side before updating `Database`. |
