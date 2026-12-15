@@ -41,3 +41,5 @@ How the model agrees with the other labs:
 - ✓ No extra message broker or background payment worker container is needed, keeping the architecture to three containers.
 - ✗ The buyer waits while `API` waits for `Payment Provider`, so slow provider responses directly increase the latency of `POST /listings/{id}/buy`.
 - ✗ If `API` crashes after `Payment Provider` approves the charge but before SQLite commits the transaction, the charge succeeds without a `payments` row and requires manual reconciliation or an idempotent refund.
+
+**Alternatives that were rejected.** *Reserve first and charge asynchronously in a background worker:* keeps the HTTP response faster, but adds a queue/worker container and leaves the buyer unsure whether payment succeeded. *Charge directly from the Web App:* reduces API load, but exposes payment confirmation to the browser and makes it harder to keep `listings` and `payments` consistent atomically.

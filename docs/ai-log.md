@@ -30,3 +30,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Gave my committed `docs/1-requirements/README.md`, `docs/2-structure/README.md`, and `docs/3-behavior/README.md` with the Lab 3 Step 9 review prompt to check sequence diagram alignment with UC2, synchronous replies, state machine reachability, and the state-event table. |
 | **What I accepted** | None — all sequence messages, replies, `alt` branches, guards, and state-event table cells already matched Labs 1–2 and passed the Lab 3 checklist. |
 | **What I rejected, and why** | Rejected two suggestions: (1) adding a `PaymentFailed` state to `Listing` — extension 5a of UC2 keeps the listing `Available` if payment fails, so an extra state would disagree with `ListingStatus` in Lab 2 and prevent other buyers from purchasing it; (2) having `Buyer` call `Payment Provider` directly in the sequence diagram — `API` must call `Payment Provider` server-side before updating `Database`. |
+
+## Lab 4 — 2026-12-15
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Gave my committed `docs/4-architecture/workspace.dsl` and `docs/4-architecture/README.md` together with Labs 1 and 3 to review C4 naming consistency, container responsibilities, relationship labels/technologies, and ADR-001 completeness. |
+| **What I accepted** | Added the short **Alternatives that were rejected** paragraph to `ADR-001` so the rejected options (asynchronous worker and browser-direct payment) are documented explicitly on the page. Verified all items of the Lab 4 checklist. |
+| **What I rejected, and why** | Rejected the suggestion to add separate `Redis Cache` and `Message Broker` containers: this is a small campus marketplace and adding infrastructure containers not needed by any use case would overcomplicate the architecture and contradict ADR-001. |
