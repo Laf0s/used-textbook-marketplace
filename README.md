@@ -8,7 +8,7 @@ Used Textbook Marketplace is a small web system for university students to buy a
 | **Roles** | Buyer, Seller |
 | **Main use case** | UC2 Buy Textbook |
 | **Entity with a life cycle** | Listing: Available → Reserved → Sold, Cancelled, or Expired |
-| **External system** | Payment Provider (simulated in Lab 5: the code stores payment records in a table instead of calling a real bank) |
+| **External system** | Payment Provider (simulated in Lab 5 by `SimulatedPaymentProvider`, which approves/declines charges locally and stores receipts in `payments`) |
 
 ## Labs
 
@@ -21,6 +21,20 @@ Used Textbook Marketplace is a small web system for university students to buy a
 | 5 — Build and check | the code of the main use case, and the code compared with the models | [docs/5-build](docs/5-build/README.md) |
 
 How AI was used: [docs/ai-log.md](docs/ai-log.md).
+
+## Run the code
+
+Python 3.10 or newer; no external dependencies required.
+
+```bash
+python3 src/api.py
+```
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Details and example requests: [docs/5-build](docs/5-build/README.md#how-to-run-it).
 
 ## Business rules
 

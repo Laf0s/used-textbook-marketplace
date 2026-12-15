@@ -39,3 +39,12 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | Gave my committed `docs/4-architecture/workspace.dsl` and `docs/4-architecture/README.md` together with Labs 1 and 3 to review C4 naming consistency, container responsibilities, relationship labels/technologies, and ADR-001 completeness. |
 | **What I accepted** | Added the short **Alternatives that were rejected** paragraph to `ADR-001` so the rejected options (asynchronous worker and browser-direct payment) are documented explicitly on the page. Verified all items of the Lab 4 checklist. |
 | **What I rejected, and why** | Rejected the suggestion to add separate `Redis Cache` and `Message Broker` containers: this is a small campus marketplace and adding infrastructure containers not needed by any use case would overcomplicate the architecture and contradict ADR-001. |
+
+## Lab 5 — 2026-12-15
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | Asked for help structuring the Python + SQLite implementation (`src/db.py`, `src/marketplace.py`, `src/api.py`), writing unit/integration tests for UC2 and TC1–TC5, and reviewing the "Code against the models" comparison table against Labs 1–4. |
+| **What I accepted** | Used a single `ALLOWED_TRANSITIONS` dictionary with `resolve_transition()` for the `Listing` state machine, conditional `UPDATE ... WHERE status = 'Available'` inside one SQLite transaction per ADR-001, and `http.client` in integration tests so localhost tests pass even when system HTTP proxy variables are set. Verified by running all 13 automated tests (`OK`) and testing every endpoint live with `curl`, including SQLite persistence across server restart. |
+| **What I rejected, and why** | Rejected adding FastAPI and SQLAlchemy dependencies: Python's built-in `http.server`, `sqlite3`, and `unittest` keep the repository zero-install and easy for the lecturer to run on any machine. |
