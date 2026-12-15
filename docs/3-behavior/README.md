@@ -50,45 +50,52 @@ How it follows the use case ([UC2](../1-requirements/README.md#use-case-specific
 
 **Web App**, **API**, and **Database** are the containers of the [C4 model](../4-architecture/README.md); **Buyer** is one of its persons, and **Payment Provider** is its external system.
 
-## State machine: SecondClass
-
-<!-- Replace SecondClass with the name of YOUR entity with a life cycle. -->
+## State machine: Listing
 
 ```mermaid
 stateDiagram-v2
     direction LR
-    [*] --> StateOne : create
-    StateOne --> StateTwo : eventOne [guard] / effect
-    StateOne --> StateFour : eventTwo
-    StateTwo --> StateThree : eventThree
-    StateThree --> [*]
-    StateFour --> [*]
+    [*] --> Available : publish
+    Available --> Reserved : buy [buyer != seller and payment approved] / record payment
+    Available --> Cancelled : cancel [by seller]
+    Available --> Expired : after(30 days)
+    Reserved --> Sold : confirmHandover [by buyer]
+    Reserved --> Cancelled : cancel [by buyer] / refund payment
+    Sold --> [*]
+    Cancelled --> [*]
+    Expired --> [*]
 ```
 
-The states are the values of the enumeration in the [class diagram](../2-structure/README.md).
+The states are the values of `ListingStatus` in the [class diagram](../2-structure/README.md).
+A transition reads `trigger [guard] / effect`: *buy* succeeds only if the buyer is not the seller (BR-2) and the Payment Provider approves the payment, recording the payment as its effect.
 
 ## State-event table
 
-Every state meets every event. A cell says what happens: **→ State** (a transition), **reject** (the user gets an
-error, nothing changes), **ignore** (nothing changes, no error) or **n/a** (the event cannot occur in this state).
-No cell stays empty.
+Every state meets every event (excluding `publish`, which creates the listing). A cell says what happens: **→ State** (a transition), **reject** (the user gets an error, nothing changes) or **n/a** (the event cannot occur in this state). No cell stays empty.
 
-| State \ Event | eventOne | eventTwo | eventThree |
-|---|---|---|---|
-| **StateOne** | → StateTwo, if the guard holds; else reject | → StateFour | _TODO_ |
-| **StateTwo** | _TODO_ | _TODO_ | → StateThree |
-| **StateThree** | _TODO_ | _TODO_ | _TODO_ |
-| **StateFour** | _TODO_ | _TODO_ | _TODO_ |
+| State \ Event | `buy` | `confirmHandover` | `cancel` | `after(30 days)` |
+|---|---|---|---|---|
+| **Available** | → Reserved, if buyer ≠ seller and payment approved; else reject | reject | → Cancelled, if by seller; else reject | → Expired |
+| **Reserved** | reject **(F2)** | → Sold, if by buyer; else reject | → Cancelled, if by buyer (refund payment) **(F1)**; else reject | n/a |
+| **Sold** | reject | reject | reject | n/a |
+| **Cancelled** | reject | reject | reject | n/a |
+| **Expired** | reject | reject | reject | n/a |
+
+*n/a:* the 30-day expiry timer runs only while the listing is *Available* (BR-3).
 
 ## Findings
 
 | # | Cell | What the table showed | Decision |
 |---|---|---|---|
-| **F1** | _TODO: State × event_ | _TODO: what you had not thought about_ | _TODO: what you decided, and what you changed in the diagram_ |
+| **F1** | Reserved × cancel | The first draft only allowed `cancel` from *Available* (seller removing an unsold listing). Filling the table revealed that a buyer may need to cancel a *Reserved* purchase before handover (UC4, BR-4), otherwise the payment would be stuck. | Allowed. Added transition **Reserved → Cancelled : cancel [by buyer] / refund payment**. |
+| **F2** | Reserved × buy | Two buyers can view the same *Available* listing at the same time and submit `buy` seconds apart; the second `buy` arrives when the listing is already *Reserved*. | **Reject**, with `409 Conflict` ("listing is no longer available"). The code must check the current status inside a database transaction at purchase time, not trust what the buyer saw earlier. |
 
-## Tests that follow from the model (optional now — you automate at least one in Lab 5)
+## Tests that follow from the model
 
 | Test | Events | Expected | Covers |
 |---|---|---|---|
-| TC1 | _TODO_ | _TODO_ | the main path |
-| TC2 | _TODO_ | _TODO_ | a "reject" cell |
+| TC1 | `publish`, `buy` (valid buyer, approved payment), `confirmHandover` | `Sold` | the main path |
+| TC2 | `publish`, `buy` (buyer == seller) | `buy` is rejected; listing stays `Available` | the guard (BR-2) |
+| TC3 | `publish`, `buy`, `cancel` (by buyer) | `Cancelled`; payment marked refunded | F1 (BR-4) |
+| TC4 | `publish`, `buy` (buyer A), `buy` (buyer B) | second `buy` is rejected; listing stays `Reserved` for buyer A | F2 (BR-1) |
+| TC5 | `publish`, 30 days pass | `Expired` | the time event (BR-3) |
