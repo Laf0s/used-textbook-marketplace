@@ -1,30 +1,30 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "Used Textbook Marketplace" "Campus marketplace for university students to buy and sell used textbooks." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        buyer = person "Buyer" "Browses listings, buys textbooks, confirms handover, or cancels purchases"
+        seller = person "Seller" "Publishes listings for used textbooks and cancels unsold listings"
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        marketplace = softwareSystem "Used Textbook Marketplace" "Campus web system for buying and selling used textbooks" {
+            webApp = container "Web App" "Browser interface for buyers and sellers; holds no business rules" "HTML, JavaScript" "Browser"
+            api = container "API" "Enforces business rules, Listing state machine, and payment coordination" "Python"
+            database = container "Database" "Stores students, textbooks, courses, listings, and payments" "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        paymentProvider = softwareSystem "Payment Provider" "Charges buyer payments and processes refunds" "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
+        buyer -> webApp "Browses listings, buys textbooks, and manages purchases with"
+        seller -> webApp "Publishes and cancels listings with"
         webApp -> api "Calls" "JSON/HTTP"
-        api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        api -> database "Reads and writes listings and payments in" "SQL"
+        api -> paymentProvider "Requests charges and refunds from" "HTTPS"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext marketplace "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+        container marketplace "containers" {
             include *
             autolayout tb
         }
